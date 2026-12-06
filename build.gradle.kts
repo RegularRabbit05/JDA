@@ -651,7 +651,7 @@ publishing {
         register<MavenPublication>("Release") {
             from(components["java"])
 
-            artifactId = project.name
+            artifactId = project.name.lowercase()
             groupId = project.group as String
             version = project.version as String
 
@@ -662,7 +662,7 @@ publishing {
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/$githubRepository")
+            url = uri("https://maven.pkg.github.com/${githubRepository.lowercase()}")
             credentials {
                 username = githubUsername
                 password = githubToken
