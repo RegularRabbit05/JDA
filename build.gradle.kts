@@ -57,7 +57,7 @@ val exampleJavaVersion = JavaLanguageVersion.of(25)
 val libraryJavaVersion = JavaLanguageVersion.of(8)
 
 projectEnvironment {
-    version = Version(major = "6", minor = "7", revision = "0", classifier = null)
+    version = Version(major = "6", minor = "7", revision = "1", classifier = null)
 }
 
 artifactFilters {
