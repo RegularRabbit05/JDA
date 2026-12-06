@@ -21,10 +21,8 @@ import org.gradle.api.Project
 import org.gradle.api.provider.Property
 
 val publishingEnvironmentKeys = setOf(
-    "MAVENCENTRAL_USERNAME",
-    "MAVENCENTRAL_TOKEN",
-    "GPG_PUBLIC_KEY",
-    "GPG_SECRET_KEY",
+    "GITHUB_ACTOR",
+    "GITHUB_TOKEN",
 )
 
 abstract class ProjectEnvironmentConfig(
@@ -46,7 +44,7 @@ abstract class ProjectEnvironmentConfig(
     }
 
     val hasReleaseCredentials: Boolean
-        get() = publishingEnvironmentKeys.all { System.getenv(it) != null }
+        get() = publishingEnvironmentKeys.all { !System.getenv(it).isNullOrBlank() }
 
     val canPublish: Boolean get() = isCI && hasReleaseCredentials
 }

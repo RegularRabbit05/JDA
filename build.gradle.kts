@@ -37,7 +37,6 @@ plugins {
     `model-generator`
     `java-library`
     `maven-publish`
-    signing
 
     alias(libs.plugins.shadow)
     alias(libs.plugins.version.catalog.update)
@@ -45,8 +44,6 @@ plugins {
     alias(libs.plugins.errorprone)
     alias(libs.plugins.openrewrite)
     alias(libs.plugins.ideax)
-    alias(libs.plugins.nmcp)
-    alias(libs.plugins.nmcp.aggregation)
 }
 
 
@@ -255,9 +252,6 @@ dependencies {
 
     // Linting & Formatting
     errorprone(libs.errorprone.core)
-
-    // Publishing
-    nmcpAggregation(rootProject)
 }
 
 fun isNonStable(version: String): Boolean {
@@ -603,22 +597,24 @@ tasks.withType<Test>().configureEach {
 
 ////////////////////////////////////
 //                                //
-//    Publishing And Signing      //
+//           Publishing           //
 //                                //
 ////////////////////////////////////
 
 
-// Generate pom file for maven central
+val githubRepository = System.getenv("GITHUB_REPOSITORY")?.takeIf { it.isNotBlank() } ?: "RegularRabbit05/JDA"
+
+// Generate pom file for GitHub Packages
 
 fun MavenPom.populate() {
     packaging = "jar"
     name.set(project.name)
     description.set("Java wrapper for the popular chat & VOIP service: Discord https://discord.com")
-    url.set("https://github.com/discord-jda/JDA")
+    url.set("https://github.com/$githubRepository")
     scm {
-        url.set("https://github.com/discord-jda/JDA")
-        connection.set("scm:git:git://github.com/discord-jda/JDA")
-        developerConnection.set("scm:git:ssh:git@github.com:discord-jda/JDA")
+        url.set("https://github.com/$githubRepository")
+        connection.set("scm:git:git://github.com/$githubRepository")
+        developerConnection.set("scm:git:ssh:git@github.com:$githubRepository")
     }
     licenses {
         license {
@@ -645,12 +641,10 @@ shadow {
     addShadowVariantIntoJavaComponent = false
 }
 
-val mavenCentralUsername: String? = System.getenv("MAVENCENTRAL_USERNAME")?.takeIf { it.isNotBlank() }
-val mavenCentralPassword: String? = System.getenv("MAVENCENTRAL_TOKEN")?.takeIf { it.isNotBlank() }
-val gpgSecretKey: String? = System.getenv("GPG_SECRET_KEY")?.takeIf { it.isNotBlank() }
-val gpgPassphrase: String? = System.getenv("GPG_PASSPHRASE")?.takeIf { it.isNotBlank() }
-
-val stagingDirectory = layout.buildDirectory.dir("staging-deploy").get()
+val githubUsername: String? = System.getenv("GITHUB_ACTOR")?.takeIf { it.isNotBlank() }
+    ?: (project.findProperty("gpr.user") as String?)?.takeIf { it.isNotBlank() }
+val githubToken: String? = System.getenv("GITHUB_TOKEN")?.takeIf { it.isNotBlank() }
+    ?: (project.findProperty("gpr.key") as String?)?.takeIf { it.isNotBlank() }
 
 publishing {
     publications {
@@ -664,23 +658,15 @@ publishing {
             pom.populate()
         }
     }
-}
 
-if (gpgSecretKey != null) {
-    signing {
-        useInMemoryPgpKeys(gpgSecretKey, gpgPassphrase ?: "")
-        sign(publishing.publications)
-    }
-}
-
-nmcpAggregation {
-    localRepository {
-        name = "staging-deploy"
-        path = stagingDirectory.asFile.path
-    }
-
-    centralPortal {
-        username.set(mavenCentralUsername)
-        password.set(mavenCentralPassword)
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/$githubRepository")
+            credentials {
+                username = githubUsername
+                password = githubToken
+            }
+        }
     }
 }
