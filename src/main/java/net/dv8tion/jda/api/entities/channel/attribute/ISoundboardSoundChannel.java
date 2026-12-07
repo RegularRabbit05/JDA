@@ -35,7 +35,8 @@ public interface ISoundboardSoundChannel extends AudioChannel {
     /**
      * Sends this sound to this audio channel.
      * <br>The bot must be connected to the voice channel to use this method,
-     * as well as be {@linkplain GuildVoiceState#isMuted() unmuted} and {@linkplain GuildVoiceState#isDeafened() undefeaned}.
+     * as well as not be {@linkplain GuildVoiceState#isGuildMuted() guild-muted},
+     * not {@linkplain GuildVoiceState#isDeafened() defeaned} and not {@linkplain GuildVoiceState#isSuppressed() suppressed}.
      *
      * <p>The returned {@link RestAction} can encounter the following {@link ErrorResponse ErrorResponses}:
      * <ul>
@@ -77,7 +78,8 @@ public interface ISoundboardSoundChannel extends AudioChannel {
     /**
      * Sends this sound to this audio channel.
      * <br>The bot must be connected to the voice channel to use this method,
-     * as well as be {@linkplain GuildVoiceState#isMuted() unmuted} and {@linkplain GuildVoiceState#isDeafened() undefeaned}.
+     * as well as not be {@linkplain GuildVoiceState#isGuildMuted() guild-muted},
+     * not {@linkplain GuildVoiceState#isDeafened() defeaned} and not {@linkplain GuildVoiceState#isSuppressed() suppressed}.
      *
      * <p>The returned {@link RestAction} can encounter the following {@link ErrorResponse ErrorResponses}:
      * <ul>
