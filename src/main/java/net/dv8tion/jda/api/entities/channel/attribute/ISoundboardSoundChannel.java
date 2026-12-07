@@ -42,7 +42,7 @@ public interface ISoundboardSoundChannel extends AudioChannel {
      *     <li>{@link ErrorResponse#MISSING_PERMISSIONS MISSING_PERMISSIONS}
      *     <br>The sound cannot be sent due to a permission discrepancy</li>
      *     <li>{@link ErrorResponse#CANNOT_SEND_VOICE_EFFECT CANNOT_SEND_VOICE_EFFECT}
-     *     <br>The sound cannot be sent as the bot is either muted, deafened or suppressed</li>
+     *     <br>The sound cannot be sent as the bot is either guild-muted, deafened or suppressed</li>
      *     <li>{@link ErrorResponse#UNKNOWN_SOUND UNKNOWN_SOUND}
      *     <br>The sound was deleted/does not exist</li>
      * </ul>
@@ -63,7 +63,7 @@ public interface ISoundboardSoundChannel extends AudioChannel {
      * @throws IllegalStateException
      *         <ul>
      *             <li>If the bot is not connected to this channel</li>
-     *             <li>If the bot is deafened, muted or suppressed in this channel's guild</li>
+     *             <li>If the bot is deafened, guild-muted or suppressed in this channel's guild</li>
      *         </ul>
      * @throws net.dv8tion.jda.api.exceptions.DetachedEntityException
      *         If this entity is {@link #isDetached() detached}
@@ -84,7 +84,7 @@ public interface ISoundboardSoundChannel extends AudioChannel {
      *     <li>{@link ErrorResponse#MISSING_PERMISSIONS MISSING_PERMISSIONS}
      *     <br>The sound cannot be sent due to a permission discrepancy</li>
      *     <li>{@link ErrorResponse#CANNOT_SEND_VOICE_EFFECT CANNOT_SEND_VOICE_EFFECT}
-     *     <br>The sound cannot be sent as the bot is either muted, deafened or suppressed</li>
+     *     <br>The sound cannot be sent as the bot is either guild-muted, deafened or suppressed</li>
      *     <li>{@link ErrorResponse#UNKNOWN_SOUND UNKNOWN_SOUND}
      *     <br>The sound was deleted/does not exist</li>
      * </ul>
@@ -105,7 +105,7 @@ public interface ISoundboardSoundChannel extends AudioChannel {
      * @throws IllegalStateException
      *         <ul>
      *             <li>If the bot is not connected to this channel</li>
-     *             <li>If the bot is deafened, muted or suppressed in this channel's guild</li>
+     *             <li>If the bot is deafened, guild-muted or suppressed in this channel's guild</li>
      *         </ul>
      * @throws net.dv8tion.jda.api.exceptions.DetachedEntityException
      *         If this entity is {@link #isDetached() detached}
